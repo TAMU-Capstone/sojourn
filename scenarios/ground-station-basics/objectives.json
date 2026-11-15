@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "objectives": [
+    {
+      "id": "make-contact",
+      "title": "Make contact",
+      "brief": "Start by downloading the mission operations manual from the console; you will need it for everything that follows. Then find the simplest message the probe understands, send it, and confirm the probe answers.",
+      "points": 5,
+      "success": {
+        "op": "ever",
+        "of": { "op": "commanded", "verb": "PING", "result": "ACK" }
+      },
+      "hints": [
+        {
+          "after_frames": 3,
+          "text": "Send PING. The probe replies ACK PING when it hears you."
+        }
+      ]
+    },
+    {
+      "id": "status-report",
+      "title": "Ask for a status report",
+      "brief": "Ask the probe to describe its own health: its mode, how long it has been running, and how many times it has restarted.",
+      "requires": ["make-contact"],
+      "points": 5,
+      "success": {
+        "op": "ever",
+        "of": { "op": "commanded", "verb": "STAT", "result": "ACK" }
+      },
+      "hints": [
+        {
+          "after_frames": 3,
+          "text": "Send STAT. The reply looks like ACK STAT mode=1 up=45s reboots=0 fault=0 load=775mW."
+        }
+      ]
+    },
+    {
+      "id": "read-memory",
+      "title": "Read the probe's memory",
+      "brief": "Look directly at a few bytes of the probe's memory and see what comes back. The very first address in memory is a safe place to start.",
+      "requires": ["status-report"],
+      "points": 5,
+      "success": {
+        "op": "ever",
+        "of": { "op": "commanded", "verb": "PEEK", "result": "ACK" }
+      },
+      "hints": [
+        {
+          "after_frames": 3,
+          "text": "Send PEEK 0x00000000 4 to read four bytes from address zero. The reply ACK PEEK 00000220 is the value 0x20020000, stored least significant byte first."
+        }
+      ]
+    },
+    {
+      "id": "write-memory",
+      "title": "Write to the probe's memory",
+      "brief": "Change a byte of the probe's working memory. There is unused space at address 0x20005000 where nothing will notice.",
+      "requires": ["read-memory"],
+      "points": 5,
+      "success": {
+        "op": "ever",
+        "of": { "op": "commanded", "verb": "POKE", "result": "ACK" }
+      },
+      "hints": [
+        {
+          "after_frames": 3,
+          "text": "Send POKE 0x20005000 2A to write the byte 0x2A there. The probe replies ACK POKE 1, the number of bytes written."
+        }
+      ]
+    }
+  ]
+}

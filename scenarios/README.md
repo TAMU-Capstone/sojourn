@@ -13,6 +13,7 @@ each package's `SOLUTIONS.md`.
 
 | Package | Objectives | What it exercises |
 |---|---|---|
+| `ground-station-basics/` | 4 | The gentlest start: send each of the four basic commands (`PING`, `STAT`, `PEEK`, `POKE`) once, with no delay and a healthy probe. Each objective's brief points at the manual without naming the command; its hint gives the exact command. Command-log predicates only. |
 | `the-last-transmission/` | 2 | The high-gain antenna jams. Get RAD into the squeezed low-gain downlink with a **data patch** (priority table, or polling table), then widen the link with a **configuration patch** (link rate, or telemetry cadence). |
 | `ghost-in-the-flight-software/` | 2 | A runaway recorder fixed by a **code patch** (stub the task, or zero its generation term), then a magnetometer that something keeps switching off, kept alive by a **code injection** (trampoline from a task's entry pad, or a routine registered in an empty scheduler slot). |
 

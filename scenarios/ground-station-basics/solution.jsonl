@@ -1,0 +1,4 @@
+{"seq": 1, "t_ms": null, "raw": "PING", "verb": "PING", "charged": null, "result": "ACK PING"}
+{"seq": 2, "t_ms": null, "raw": "STAT", "verb": "STAT", "charged": null, "result": "ACK STAT mode=1 up=5s reboots=0 fault=0 load=1855mW"}
+{"seq": 3, "t_ms": null, "raw": "PEEK 0x00000000 4", "verb": "PEEK", "charged": "reads", "result": "ACK PEEK 00000220"}
+{"seq": 4, "t_ms": null, "raw": "POKE 0x20005000 2A", "verb": "POKE", "charged": "writes", "result": "ACK POKE 1"}

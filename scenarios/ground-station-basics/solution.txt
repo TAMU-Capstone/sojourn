@@ -1,0 +1,8 @@
+# check the link
+PING
+# ask for a status report
+STAT
+# read four bytes from address zero
+PEEK 0x00000000 4
+# write one byte to unused memory
+POKE 0x20005000 2A

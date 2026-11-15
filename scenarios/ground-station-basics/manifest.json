@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "sojourn.tutorial.ground-station-basics",
+  "title": "Ground Station Basics",
+  "revision": 1,
+  "author": "ISA Flight Operations",
+  "summary": "Learn the four commands every operator uses: check the link, ask for status, read memory and write it.",
+  "difficulty": "tutorial",
+
+  "firmware": {
+    "rom": "firmware/probe_rom.elf",
+    "symbols": "firmware/symbols.json",
+    "memmap": "firmware/memmap.json",
+    "app_crc32": "0xf72478e0"
+  },
+
+  "link": {
+    "uplink_delay_s": 0,
+    "downlink_delay_s": 0,
+    "require_checksum": false,
+    "budget": { "writes": 10, "reads": 100 }
+  },
+
+  "console": {
+    "decode": ["MAG", "IMU", "THM", "PWR", "RAD", "STR", "CAM", "HK", "COMMS"],
+    "dsn_complex": "auto"
+  },
+
+  "briefing": "briefing.md",
+  "objectives": "objectives.json"
+}
